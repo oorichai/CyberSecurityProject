@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Subscriptions</title>
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/app/dashboard">Dashboard</a>
+      <a href="/app/customers">Customers</a>
+      <a href="/app/packages">Packages</a>
+      <a href="/app/subscriptions" class="active">Subscriptions</a>
+      <a href="/app/logout" class="right">Logout</a>
+    </nav>
+    <div class="container">
+      <h1>Subscriptions</h1>
+      <form method="post" action="/app/subscriptions" class="inline-form">
+        <select name="customerId" required>
+          <option value="">Select customer</option>
+          <% customers.forEach(c => { %>
+            <option value="<%= c.id %>"><%= c.name %></option>
+          <% }) %>
+        </select>
+        <select name="packageId" required>
+          <option value="">Select package</option>
+          <% packages.forEach(p => { %>
+            <option value="<%= p.id %>"><%= p.name %></option>
+          <% }) %>
+        </select>
+        <input type="date" name="startDate" />
+        <input type="date" name="endDate" />
+        <input name="status" placeholder="status" />
+        <input name="notes" placeholder="notes" />
+        <button type="submit">Add</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Customer</th><th>Package</th><th>Status</th><th>Start</th><th>End</th><th></th></tr></thead>
+        <tbody>
+          <% subs.forEach(s => { %>
+            <tr>
+              <td><%= s.id %></td>
+              <td><%= s.customer.name %></td>
+              <td><%= s.package.name %></td>
+              <td><%= s.status %></td>
+              <td><%= s.startDate.toISOString().slice(0,10) %></td>
+              <td><%= s.endDate ? s.endDate.toISOString().slice(0,10) : '' %></td>
+              <td>
+                <form method="post" action="/app/subscriptions/<%= s.id %>/delete" style="display:inline" onsubmit="return confirm('Delete?')">
+                  <button type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Edit Package</title>
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/app/dashboard">Dashboard</a>
+      <a href="/app/customers">Customers</a>
+      <a href="/app/packages" class="active">Packages</a>
+      <a href="/app/subscriptions">Subscriptions</a>
+      <a href="/app/logout" class="right">Logout</a>
+    </nav>
+    <div class="container">
+      <h1>Edit Package</h1>
+      <form method="post" action="/app/packages/<%= pkg.id %>">
+        <label>Name</label>
+        <input name="name" value="<%= pkg.name %>" required />
+        <label>Description</label>
+        <textarea name="description"><%= pkg.description || '' %></textarea>
+        <label>Price monthly</label>
+        <input type="number" step="0.01" name="priceMonthly" value="<%= pkg.priceMonthly %>" required />
+        <label><input type="checkbox" name="isActive" <%= pkg.isActive ? 'checked' : '' %> /> Active</label>
+        <button type="submit">Save</button>
+      </form>
+    </div>
+  </body>
+</html>

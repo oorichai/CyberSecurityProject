@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+}
+
+model Customer {
+  id            Int            @id @default(autoincrement())
+  name          String
+  email         String?
+  phone         String?
+  address       String?
+  createdAt     DateTime       @default(now())
+  subscriptions Subscription[]
+}
+
+model Package {
+  id            Int            @id @default(autoincrement())
+  name          String
+  description   String?
+  priceMonthly  Float
+  isActive      Boolean        @default(true)
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id         Int       @id @default(autoincrement())
+  customer   Customer  @relation(fields: [customerId], references: [id])
+  customerId Int
+  package    Package   @relation(fields: [packageId], references: [id])
+  packageId  Int
+  startDate  DateTime  @default(now())
+  endDate    DateTime?
+  status     String    @default("active")
+  notes      String?
+}
